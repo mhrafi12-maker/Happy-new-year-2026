@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy New Year ✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;500;800&display=swap');
+
+        :root {
+            --ios-blur: 20px;
+            --ios-card-bg: rgba(255, 255, 255, 0.1);
+            --ios-border: rgba(255, 255, 255, 0.2);
+            --wa-green: rgba(37, 211, 102, 0.25);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(-45deg, #1c0038, #001242, #2b0033, #003336);
+            background-size: 400% 400%;
+            animation: gradientBG 20s ease infinite;
+            overflow: hidden;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        #fireworksCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .glass-card {
+            position: relative;
+            z-index: 10;
+            background: var(--ios-card-bg);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            backdrop-filter: blur(var(--ios-blur));
+            -webkit-backdrop-filter: blur(var(--ios-blur));
+            border-radius: 30px;
+            border: 1px solid var(--ios-border);
+            padding: 40px 25px;
+            text-align: center;
+            max-width: 90%;
+            width: 380px;
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+            animation: cardEntrance 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes cardEntrance {
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .emoji-header {
+            font-size: 3.5rem;
+            margin-bottom: 5px;
+            display: inline-block;
+            animation: bounce 2s infinite ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 5px 0;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #ffffff, #a3c9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+
+        .year {
+            font-size: 4.5rem;
+            display: block;
+            background: linear-gradient(to right, #FFD700, #FF8C00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            font-size: 1rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.8);
+            margin: 20px 0 30px;
+            line-height: 1.5;
+        }
+
+        .ios-btn {
+            display: inline-block;
+            width: 85%;
+            margin-bottom: 15px;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 18px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(5px);
+            text-decoration: none;
+        }
+
+        .ios-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* WhatsApp স্টাইল বাটন */
+        .wa-btn {
+            background: var(--wa-green);
+            border: 1px solid rgba(37, 211, 102, 0.4);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .wa-btn:hover {
+            background: rgba(37, 211, 102, 0.4);
+        }
+
+    </style>
+</head>
+<body>
+
+    <canvas id="fireworksCanvas"></canvas>
+
+    <div class="glass-card">
+        <span class="emoji-header">✨🎉</span>
+        <h1>HAPPY<br>NEW YEAR<span class="year">2026</span></h1>
+        <p>নতুন বছর আপনাকে মুখ থেকে ধন পর্যন্ত সুখ দিক। "..!! কোনো খানকির পোলা যেন আপনার বাল ও না ছিঁড়তে পারে এবং কোনো মাগি যেন আপনার দিকে নজর না দেয়! সফলতা যেন আপনাকে কুত্তার মতো চোদে। আপনি সফলতার এত উপরে উঠুন,যা দেখে সকলের বিচি লক হয়ে যাক। আপনার সব দুঃখ চুদে যাক"সফলতা সারাক্ষণ যেন আপনার ধোনের আগায় লেগে থাকে। নতুন বছরে আপনাকে মানবোদার ফেরিওলা বমবোলা খাংকিরপোলাদের পক্ষ থেকে স্যাটা ভাঙ্গা   শুভেচ্ছা🌷
+HAPPY NEW YEAR 2026!</p>
+        
+        <button class="ios-btn" onclick="launchExtraFireworks()">Celebrate More! 🎆</button>
+        
+        <button class="ios-btn wa-btn" onclick="window.open('https://wa.me/+8801892813311?text=%E0%A6%AE%E0%A6%BE%E0%A6%AB%20%E0%A6%9A%E0%A6%BE%E0%A6%87%20%E0%A6%AD%E0%A6%BE%E0%A6%87%20%E0%A6%86%E0%A6%B0%20%E0%A6%9C%E0%A7%80%E0%A6%AC%E0%A6%A8%E0%A7%87%E0%A6%93%20Happy%20new%20year%20%E0%A6%AC%E0%A6%B2%E0%A6%AC%E0%A7%8B%20%E0%A6%A8%E0%A6%BE%20%F0%9F%99%8F%F0%9F%8F%BC', '_blank')">
+            মাফ চাইতে ক্লিক করুন 🙏
+        </button>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+        let canvasWidth, canvasHeight;
+
+        function resizeCanvas() {
+            canvasWidth = window.innerWidth;
+            canvasHeight = window.innerHeight;
+            canvas.width = canvasWidth;
+            canvas.height = canvasHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const random = (min, max) => Math.random() * (max - min) + min;
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                const angle = random(0, Math.PI * 2);
+                const speed = random(1, 6);
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.alpha = 1;
+                this.friction = 0.95;
+                this.gravity = 0.07;
+                this.decay = random(0.01, 0.02);
+            }
+            update() {
+                this.vx *= this.friction;
+                this.vy *= this.friction;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class Firework {
+            constructor() {
+                this.x = random(20, canvasWidth - 20);
+                this.y = canvasHeight;
+                this.targetY = random(canvasHeight * 0.1, canvasHeight * 0.4);
+                this.speed = random(6, 10);
+                this.vy = -this.speed;
+                this.vx = random(-1, 1);
+                const colors = ['#FF3B30', '#FF9500', '#FFCC00', '#4CD964', '#007AFF', '#5856D6', '#FF2D55'];
+                this.color = colors[Math.floor(random(0, colors.length))];
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += 0.1;
+                if (this.vy >= 0 || this.y < this.targetY) {
+                    this.explode();
+                    return false;
+                }
+                return true;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+            explode() {
+                for (let i = 0; i < 60; i++) {
+                    particles.push(new Particle(this.x, this.y, this.color));
+                }
+            }
+        }
+
+        let fireworks = [];
+        let particles = [];
+
+        function loop() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+            ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+            if (random(0, 1) < 0.04) fireworks.push(new Firework());
+
+            fireworks = fireworks.filter(f => f.update() ? (f.draw(), true) : false);
+            particles = particles.filter(p => p.alpha > 0 ? (p.update(), p.draw(), true) : false);
+
+            requestAnimationFrame(loop);
+        }
+
+        function launchExtraFireworks() {
+            for(let i=0; i<8; i++) {
+                setTimeout(() => fireworks.push(new Firework()), i * 150);
+            }
+        }
+
+        loop();
+    </script>
+</body>
+</html>
